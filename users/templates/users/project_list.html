@@ -1,0 +1,46 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+    <h1>All Fundraising Projects</h1>
+    <p><a href="{% url 'project_create' %}">Start a New Project</a></p>
+    
+    <div style="border: 1px solid #eee; padding: 15px; margin-bottom: 20px;">
+        <h3>Search Projects by Date Range</h3>
+        <form method="get" action="{% url 'project_search' %}">
+            <label for="start_date">Start Date:</label>
+            <input type="date" id="start_date" name="start_date" required value="{{ start_date_str }}">
+            
+            <label for="end_date" style="margin-left: 20px;">End Date:</label>
+            <input type="date" id="end_date" name="end_date" required value="{{ end_date_str }}">
+            
+            <button type="submit" style="margin-left: 20px;">Search</button>
+        </form>
+    </div>
+    {% if search_mode and all_projects|length > 0 %}
+        <p style="font-weight: bold; color: green;">Showing {{ all_projects|length }} result(s) for the date range: {{ start_date_str }} to {{ end_date_str }}</p>
+    {% elif search_mode and all_projects|length == 0 %}
+        <p style="font-weight: bold; color: red;">No projects found matching the date range.</p>
+    {% endif %}
+
+    {% for project in all_projects %}
+        <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 20px;">
+            <h2>{{ project.title }}</h2>
+            <p><strong>Owner:</strong> {{ project.owner.first_name }} {{ project.owner.last_name }}</p>
+            <p><strong>Details:</strong> {{ project.details|truncatechars:150 }}</p>
+            <p><strong>Target:</strong> {{ project.total_target }} EGP</p>
+            <p><strong>Campaign Dates:</strong> {{ project.start_date }} to {{ project.end_date }}</p>
+            
+            {% if request.user == project.owner %}
+                <p>
+                    <a href="{% url 'project_update' pk=project.pk %}">Edit</a> | 
+                    <a href="{% url 'project_delete' pk=project.pk %}">Delete</a>
+                </p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>There are no projects currently available.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'home' %}">Back to Home</a></p>
+
+{% endblock content %}

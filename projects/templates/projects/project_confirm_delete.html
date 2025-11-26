@@ -1,0 +1,7 @@
+<h2>Sure To delete project</h2>
+<p> Are You Sure To Delete Project"{{ project.title }}"؟</p>
+<form method="post">
+    {% csrf_token %}
+    <input type="submit" value="Yes, Delete" style="color: red;"/>
+    <a href="{% url 'project_list' %}">Cancel</a>
+</form>

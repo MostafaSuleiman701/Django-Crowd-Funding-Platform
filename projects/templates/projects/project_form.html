@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Create/Edit : Project</title>
+</head>
+<body>
+    
+    {% if object %}
+        <h2>Edit Project: {{ object.title }}</h2>
+    {% else %}
+        <h2>Create New Project</h2>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }} 
+        <button type="submit">Save Project</button>
+    </form>
+    
+    <p><a href="{% url 'project_list' %}">Back To List Project</a></p>
+
+</body>
+</html>

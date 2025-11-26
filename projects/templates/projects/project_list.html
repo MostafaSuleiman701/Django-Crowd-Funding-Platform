@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>List Project</title>
+</head>
+<body>
+
+    <h2>List Of Curently Project</h2>
+
+    <form method="get" action="{% url 'project_search' %}">
+        <label for="start_date">Start Date</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date_str|default:'' }}">
+        
+        <label for="end_date">End Date:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date_str|default:'' }}">
+        
+        <button type="submit">Search</button>
+        <a href="{% url 'project_list' %}">Delete search</a>
+    </form>
+    
+    <hr>
+    
+    <ul>
+        {% for project in all_projects %}
+            <li>
+                <strong>{{ project.title }}</strong> 
+                (target: {{ project.total_target }} EGP) - 
+                From: {{ project.start_date }} To:{{ project.end_date }}
+                
+                {% if project.owner == request.user %}
+                    <a href="{% url 'project_update' project.pk %}">Edit</a> |
+                    <a href="{% url 'project_delete' project.pk %}">Delete</a>
+                {% else %}
+                    (Project for other person)
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No Found Project Fit for requirement</li>
+        {% endfor %}
+    </ul>
+    
+    <p><a href="{% url 'project_create' %}">Create New Project</a></p>
+
+</body>
+</html>
